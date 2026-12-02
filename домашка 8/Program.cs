@@ -49,6 +49,12 @@ class BankAccount
 
     public void Withdraw(decimal amount)
     {
+        if (amount <= 0)
+            throw new Exception("сумма должна быть больше нуля");
+        if (amount> balance)
+        {
+            throw new Exception("недостат средств");
+        }
         balance -= amount;
         transactions.Enqueue(new BankTransaction(-amount));
     }
